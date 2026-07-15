@@ -1,0 +1,12 @@
+# build output
+tapd
+*.o
+*.dSYM/
+
+# local code-signing material — regenerated per-machine by sign/setup-signing.sh
+sign/*.key
+sign/*.crt
+sign/*.p12
+
+# macOS
+.DS_Store
