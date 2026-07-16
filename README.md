@@ -10,6 +10,27 @@ It reads raw per-finger coordinates from the private `MultitouchSupport.framewor
 "two-finger tap in the top-right corner" from an ordinary gesture — the public
 gesture APIs only expose direction, not on-pad position.
 
+```
+# Two-finger tap in the top-right corner -> switch apps.
+tap     fingers=2  zone=top-right             key=cmd+tab>return
+
+# Three-finger tap in the bottom-right corner -> launch/open Ghostty
+tap     fingers=3  zone=bottom-right          shell=/usr/bin/open -a Ghostty
+
+# A short one-finger flick to the right, anywhere -> Spotlight.
+swipe   fingers=1  dir=right                  key=cmd+space
+
+# Only while Ghostty is frontmost: flick down -> tmux prefix, then l.
+swipe   fingers=2  dir=down  app=Ghostty      key=ctrl+a>l
+
+# A four-finger tap arms knock mode for ~1.5s, with a sound as feedback.
+unlock  fingers=4  shell=/usr/bin/afplay /System/Library/Sounds/Tink.aiff
+
+# Knocks — sequences of taps/swipes, only live in that window after the unlock.
+knock   steps=1,2                             key=cmd+space
+knock   steps=1@top-left,1@bottom-right       shell=/usr/bin/open -a Ghostty
+knock   steps=1@top-left,1:down               shell=/usr/bin/pmset displaysleepnow
+```
 
 ## Layout (skhd/yabai-style)
 
