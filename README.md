@@ -1,14 +1,10 @@
 # tapd
 
-**skhd for your macOS trackpad.** A tiny background daemon that traps specific trackpad
-touch patterns — defined by **finger count + corner/zone + tap-or-swipe** — and
-routes each to a synthesized keyboard shortcut or a shell command. Pure C, no Dock
-icon, no menu bar, one plain-text config file with hot reload.
+**skhd for your trackpad.** Define taps and swipes in particular quadrants of
+your trackpad and link them to hotkeys or shell scripts. Also define **knocks**,
+tap/swipe sequences, (think: up, up, down, down, left, right, left, right).
 
-It reads raw per-finger coordinates from the private `MultitouchSupport.framework`
-(the same source BetterTouchTool/Jitouch use), which is what lets it distinguish
-"two-finger tap in the top-right corner" from an ordinary gesture — the public
-gesture APIs only expose direction, not on-pad position.
+Example config:
 
 ```
 # Two-finger tap in the top-right corner -> switch apps.
@@ -23,7 +19,7 @@ swipe   fingers=1  dir=right                  key=cmd+space
 # Only while Ghostty is frontmost: flick down -> tmux prefix, then l.
 swipe   fingers=2  dir=down  app=Ghostty      key=ctrl+a>l
 
-# A four-finger tap arms knock mode for ~1.5s, with a sound as feedback.
+# A four-finger tap arms knock mode for ~0.5s, with a sound as feedback.
 unlock  fingers=4  shell=/usr/bin/afplay /System/Library/Sounds/Tink.aiff
 
 # Knocks — sequences of taps/swipes, only live in that window after the unlock.
